@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Tekton Engenharia - Folha de Estilos Principal
+   ========================================================================== */
+
+:root {
+  /* Paleta Institucional */
+  --color-navy: #0f1c2e;
+  --color-navy-deep: #081220;
+  --color-accent: #f58220;
+  --color-accent-hover: #e06d0f;
+
+  /* Fundos */
+  --bg-white: #ffffff;
+  --bg-light: #f8fafc;
+
+  /* Textos */
+  --text-dark: #1a202c;
+  --text-muted: #4a5568;
+  --text-light: #ffffff;
+  --text-light-muted: #a0aec0;
+
+  /* Tipografia */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --container-max: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition: 0.25s ease;
+}
+
+/* Reset Básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--bg-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Container Padrão */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--text-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Cabeçalho */
+.site-header {
+  background-color: var(--color-navy);
+  color: var(--text-light);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-main {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+}
+
+.logo-sub {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  color: var(--color-accent);
+  margin-top: 3px;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 24px;
+}
+
+.main-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.main-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Seções */
+.hero {
+  background-color: var(--color-navy);
+  color: var(--text-light);
+  padding: 96px 0;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-light {
+  background-color: var(--bg-white);
+}
+
+.section-alt {
+  background-color: var(--bg-light);
+}
+
+.section-dark {
+  background-color: var(--color-navy);
+  color: var(--text-light);
+}
+
+/* Rodapé */
+.site-footer {
+  background-color: var(--color-navy-deep);
+  color: var(--text-light-muted);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Responsivo Básico */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+}
