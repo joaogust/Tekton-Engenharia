@@ -62,25 +62,7 @@
 
 ---
 
-## 7. Identidade Visual e Direção de Arte
-- **Estilo visual:** Limpo, moderno, corporativo e sóbrio, projetado para transmitir autoridade, organização e confiança técnica.
-- **Paleta de cores:**
-  - **Azul Marinho Escuro (`#0f1c2e`):** Cor principal/institucional (header, blocos de contraste e estrutura).
-  - **Azul Marinho Profundo (`#081220`):** Rodapé.
-  - **Laranja / Dourado (`#f58220` | hover `#e06d0f`):** Cor de destaque para botões de ação (*Solicitar orçamento*), tags de seção, ícones e detalhes da marca.
-  - **Branco (`#ffffff`) e Cinza Claro/Gelo (`#f8fafc`):** Alternância de fundo entre seções para legibilidade e respiro visual.
-  - **Textos:** Cinza escuro (`#1a202c` / `#4a5568`) sobre fundos claros; branco (`#ffffff`) e cinza suave (`#a0aec0`) sobre fundos escuros.
-- **Logotipo:** Tipográfico e minimalista — `TEKTON` em caixa alta, negrito e branco (sobre fundo escuro), com `ENGENHARIA` abaixo em fonte menor, espaçada e na cor laranja.
-- **Tipografia:** Sem serifa moderna — traço geométrico e forte para títulos (`Montserrat`) e alta legibilidade para textos corridos (`Inter`).
-- **Iconografia:** Ícones vetoriais minimalistas e corporativos (evitar estética genérica ou com aspecto artificial).
-- **Fotografia e fundos:**
-  - Fotos de alta qualidade de obras organizadas e profissionais.
-  - Evitar sobreposição (overlay) azul muito opaca sobre a fotografia do Hero.
-  - Previsão de rotação automática no fundo do Hero a cada 3 segundos entre 5 arquivos (`imagem_fundo`, `imagem_fundo1`, `imagem_fundo2`, `imagem_fundo3`, `imagem_fundo4`).
-
----
-
-## 8. Contato, Conversão e Itens Pendentes
+## . Contato, Conversão e Itens Pendentes
 - **Chamada final (CTA):**
   - **Título:** *"Vamos transformar seu projeto em realidade?"*
   - **Texto:** *"Nossa equipe está pronta para entender suas necessidades e apresentar a melhor solução em engenharia para sua obra, reforma ou manutenção."*
