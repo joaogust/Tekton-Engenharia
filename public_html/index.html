@@ -8,7 +8,8 @@
   <meta name="site-kind" content="other" />
 
   <title>Tekton Engenharia: Obras, Reformas, Manutenção Predial e Projetos na Grande São Paulo</title>
-  <meta name="description" content="A Tekton Engenharia executa obras, reformas, manutenção predial e projetos técnicos em toda a Grande São Paulo com planejamento e rigor executivo." />
+  <meta name="description"
+    content="A Tekton Engenharia executa obras, reformas, manutenção predial e projetos técnicos em toda a Grande São Paulo com planejamento e rigor executivo." />
   <meta name="theme-color" content="#142A3A" />
 
   <!-- Open Graph / Compartilhamento -->
@@ -32,6 +33,145 @@
 
   <!-- Folha de Estilos Principal -->
   <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    /*
+      From Uiverse.io by Gaurang7717 - https://uiverse.io/Gaurang7717/wonderful-cougar-73
+      MIT License, Copyright (c) Yaya12085 (Yaya Mohamed), Gaurang7717 (gaurang dumaniya)
+    */
+    .whatsapp-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 46;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 54px;
+      height: 54px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      background-color: #00d757;
+      transition:
+        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        background-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .whatsapp-fab__icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .whatsapp-fab__icon svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .whatsapp-fab__icon svg path {
+      fill: #ffffff;
+    }
+
+    .whatsapp-fab__text {
+      opacity: 0;
+      max-width: 0;
+      padding-right: 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transform: translateX(12px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        padding-right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .whatsapp-fab:focus-visible {
+      outline: 2px solid var(--p-action, #998452);
+      outline-offset: 3px;
+    }
+
+    .whatsapp-fab:active {
+      transform: translate(2px, 2px);
+    }
+
+    @keyframes whatsapp-icon-pop {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      35% {
+        transform: scale(1.14) rotate(-10deg);
+      }
+
+      70% {
+        transform: scale(1.1) rotate(6deg);
+      }
+
+      100% {
+        transform: scale(1.08) rotate(0deg);
+      }
+    }
+
+    /* Animação de hover apenas em dispositivos com mouse (desktop) */
+    @media (hover: hover) and (pointer: fine) {
+
+      .whatsapp-fab:hover,
+      .whatsapp-fab:focus-visible {
+        width: 172px;
+        justify-content: center;
+        gap: 8px;
+        background-color: #00c44f;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 26px rgba(0, 215, 87, 0.42), 0 4px 10px rgba(0, 0, 0, 0.16);
+      }
+
+      .whatsapp-fab:hover .whatsapp-fab__icon,
+      .whatsapp-fab:focus-visible .whatsapp-fab__icon {
+        width: 28px;
+        animation: whatsapp-icon-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .whatsapp-fab:hover .whatsapp-fab__text,
+      .whatsapp-fab:focus-visible .whatsapp-fab__text {
+        opacity: 1;
+        max-width: 118px;
+        padding-right: 0;
+        transform: translateX(0);
+        transition:
+          opacity 0.32s ease 0.1s,
+          transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+          max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          padding-right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .whatsapp-fab:active {
+        transform: translate(1px, 1px);
+      }
+    }
+
+    @media (max-width: 639px) {
+      .whatsapp-fab {
+        right: 16px;
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -58,6 +198,7 @@
         </span>
       </a>
 
+      <div class="nav__backdrop" id="nav-backdrop" aria-hidden="true"></div>
       <nav class="nav__sheet" id="main-nav" aria-label="Navegação principal">
         <ul class="nav__links">
           <li><a href="#quem-somos" class="nav__link">Quem Somos</a></li>
@@ -65,7 +206,6 @@
           <li><a href="#segmentos" class="nav__link">Segmentos</a></li>
           <li><a href="#diferenciais" class="nav__link">Diferenciais</a></li>
           <li><a href="#metodologia" class="nav__link">Metodologia</a></li>
-          <li><a href="#faq" class="nav__link">Dúvidas</a></li>
         </ul>
         <div class="nav__sheet-foot">
           <p class="nav__sheet-meta">Atendimento 24h · Grande São Paulo</p>
@@ -77,18 +217,12 @@
         <a href="#contato" class="btn btn--primary nav__cta">
           Solicitar orçamento
           <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-            <path class="m-arrow__stem" d="M1 6h8"/>
-            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+            <path class="m-arrow__stem" d="M1 6h8" />
+            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
           </svg>
         </a>
-        <button
-          type="button"
-          class="nav__toggle"
-          id="menu-toggle"
-          aria-label="Abrir menu de navegação"
-          aria-expanded="false"
-          aria-controls="main-nav"
-        >
+        <button type="button" class="nav__toggle" id="menu-toggle" aria-label="Abrir menu de navegação"
+          aria-expanded="false" aria-controls="main-nav">
           <span class="nav__toggle-bar"></span>
           <span class="nav__toggle-bar"></span>
         </button>
@@ -103,12 +237,7 @@
          =================================================================== -->
     <section class="hero" id="hero" data-enter aria-labelledby="hero-h">
       <div class="hero__media-layer" aria-hidden="true">
-        <img
-          src="assets/img/hero/imagem_fundo.jpg"
-          alt=""
-          class="hero__bg-img"
-          fetchpriority="high"
-        />
+        <img src="assets/img/hero/imagem_fundo.jpg" alt="" class="hero__bg-img" fetchpriority="high" />
         <div class="hero__scrim"></div>
       </div>
 
@@ -125,15 +254,16 @@
             </h1>
 
             <p class="hero__lead">
-              A Tekton Engenharia atua em obras, reformas, manutenção predial e projetos, oferecendo soluções técnicas que unem planejamento, qualidade e compromisso com o resultado.
+              A Tekton Engenharia atua em obras, reformas, manutenção predial e projetos, oferecendo soluções técnicas
+              que unem planejamento, qualidade e compromisso com o resultado.
             </p>
 
             <div class="btn-row">
               <a href="#contato" class="btn btn--primary">
                 Solicitar orçamento
                 <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                  <path class="m-arrow__stem" d="M1 6h8"/>
-                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                  <path class="m-arrow__stem" d="M1 6h8" />
+                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
               <a href="#servicos" class="btn btn--secondary-light">
@@ -172,40 +302,38 @@
         <div class="grid">
           <div class="span-5 split-col">
             <div class="section-head">
+              <p class="eyebrow">Sobre a Tekton</p>
               <h2 id="about-h" class="t-h2">
                 Soluções completas em engenharia para quem busca qualidade e confiança.
               </h2>
             </div>
 
-            <p class="t-lead">
-              Na Tekton Engenharia, cada projeto é conduzido com rigoroso planejamento, responsabilidade técnica e foco absoluto na excelência.
-            </p>
-
             <p class="t-body muted">
-              Atuamos desde a elaboração conceitual de projetos até a execução de obras, reformas e serviços de manutenção, entregando soluções seguras, eficientes e alinhadas às necessidades de cada cliente em toda a Grande São Paulo.
+              Da concepção de projetos à execução de obras, reformas e manutenção predial, atuamos em toda a Grande São
+              Paulo com planejamento rigoroso e responsabilidade técnica.
             </p>
 
             <dl class="spec-dl">
               <div class="spec-dl__row">
                 <dt>Rigor executivo</dt>
-                <dd>Engenharia presente do levantamento técnico à entrega validada.</dd>
+                <dd>Acompanhamento técnico do levantamento à entrega.</dd>
               </div>
               <div class="spec-dl__row">
                 <dt>Visão integrada</dt>
-                <dd>Projetos compatibilizados com a realidade executiva do canteiro.</dd>
+                <dd>Projetos compatibilizados com a execução em canteiro.</dd>
               </div>
               <div class="spec-dl__row">
                 <dt>Gestão previsível</dt>
-                <dd>Controle documentado de materiais, cronograma e escopo financeiro.</dd>
+                <dd>Controle de materiais, prazos e escopo financeiro.</dd>
               </div>
             </dl>
 
             <div class="split-col__end">
-              <a href="#metodologia" class="link">
-                <span>Ver nossa metodologia de trabalho</span>
+              <a href="#metodologia" class="btn btn--primary btn--full">
+                Ver nossa metodologia de trabalho
                 <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                  <path class="m-arrow__stem" d="M1 6h8"/>
-                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                  <path class="m-arrow__stem" d="M1 6h8" />
+                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
             </div>
@@ -213,12 +341,9 @@
 
           <div class="span-6 start-7">
             <figure class="photo-frame">
-              <img
-                src="assets/img/services/quem-somos.jpg"
+              <img src="assets/img/services/quem-somos.jpg"
                 alt="Pranchas de projeto executivo de engenharia civil com escalímetro e capacete sobre mesa técnica"
-                class="photo-frame__img"
-                loading="lazy"
-              />
+                class="photo-frame__img" loading="lazy" />
             </figure>
           </div>
         </div>
@@ -232,59 +357,68 @@
       <div class="wrap">
         <div class="section-head section-head--row">
           <div>
+            <p class="eyebrow">Serviços</p>
             <h2 id="services-h" class="t-h2">
               Quatro frentes de atuação em engenharia
             </h2>
-            <p class="section-head__sub muted">Da concepção de projetos executivos à execução de obras, reformas e manutenção predial.</p>
           </div>
-          <a href="#contato" class="link">
-            <span>Solicitar proposta técnica</span>
+          <a href="#contato" class="btn btn--primary">
+            Solicitar proposta técnica
             <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-              <path class="m-arrow__stem" d="M1 6h8"/>
-              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+              <path class="m-arrow__stem" d="M1 6h8" />
+              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
             </svg>
           </a>
         </div>
 
         <div class="grid peek-grid" data-peek>
-          <ul class="rows rows--interactive span-6" role="tablist" aria-label="Serviços oferecidos pela Tekton Engenharia">
-            <li class="rows__entry is-on" data-peek-to="obras" role="tab" tabindex="0" aria-selected="true" aria-controls="peek-panel-obras">
+          <ul class="rows rows--interactive span-6" role="tablist"
+            aria-label="Serviços oferecidos pela Tekton Engenharia">
+            <li class="rows__entry is-on" data-peek-to="obras" role="tab" tabindex="0" aria-selected="true"
+              aria-controls="peek-panel-obras">
               <div class="rows__top">
                 <h3 class="rows__title">Obras</h3>
                 <span class="rows__meta">Residencial · Comercial · Industrial</span>
               </div>
               <p class="rows__text">
-                Construção residencial, comercial e industrial, executadas com planejamento, qualidade e rigoroso controle técnico.
+                Construção residencial, comercial e industrial, executadas com planejamento, qualidade e rigoroso
+                controle técnico.
               </p>
             </li>
 
-            <li class="rows__entry" data-peek-to="reformas" role="tab" tabindex="0" aria-selected="false" aria-controls="peek-panel-reformas">
+            <li class="rows__entry" data-peek-to="reformas" role="tab" tabindex="0" aria-selected="false"
+              aria-controls="peek-panel-reformas">
               <div class="rows__top">
                 <h3 class="rows__title">Reformas</h3>
                 <span class="rows__meta">Condomínios · Empresas · Residências</span>
               </div>
               <p class="rows__text">
-                Reformas completas para condomínios, residências, empresas e indústrias, planejadas para causar o mínimo impacto na rotina dos usuários.
+                Reformas completas para condomínios, residências, empresas e indústrias, planejadas para causar o mínimo
+                impacto na rotina dos usuários.
               </p>
             </li>
 
-            <li class="rows__entry" data-peek-to="manutencao" role="tab" tabindex="0" aria-selected="false" aria-controls="peek-panel-manutencao">
+            <li class="rows__entry" data-peek-to="manutencao" role="tab" tabindex="0" aria-selected="false"
+              aria-controls="peek-panel-manutencao">
               <div class="rows__top">
                 <h3 class="rows__title">Manutenção Predial</h3>
                 <span class="rows__meta">Preventiva · Corretiva</span>
               </div>
               <p class="rows__text">
-                Serviços preventivos e corretivos para preservar o desempenho, a segurança e a durabilidade das edificações ao longo de sua vida útil.
+                Serviços preventivos e corretivos para preservar o desempenho, a segurança e a durabilidade das
+                edificações ao longo de sua vida útil.
               </p>
             </li>
 
-            <li class="rows__entry" data-peek-to="projetos" role="tab" tabindex="0" aria-selected="false" aria-controls="peek-panel-projetos">
+            <li class="rows__entry" data-peek-to="projetos" role="tab" tabindex="0" aria-selected="false"
+              aria-controls="peek-panel-projetos">
               <div class="rows__top">
                 <h3 class="rows__title">Projetos de Engenharia</h3>
                 <span class="rows__meta">Estrutural · Elétrico · Hidrossanitário</span>
               </div>
               <p class="rows__text">
-                Projetos estruturais, elétricos, hidrossanitários e executivos desenvolvidos com precisão técnica e integração entre disciplinas.
+                Projetos estruturais, elétricos, hidrossanitários e executivos desenvolvidos com precisão técnica e
+                integração entre disciplinas.
               </p>
             </li>
           </ul>
@@ -293,61 +427,34 @@
             <div class="peek-stage">
               <div class="peek-panel is-on" id="peek-panel-obras" data-peek-for="obras" role="tabpanel">
                 <figure class="photo-frame">
-                  <img
-                    src="assets/img/services/obras.jpg"
+                  <img src="assets/img/services/obras.jpg"
                     alt="Estrutura de concreto armado e vigas metálicas em obra de edificação na Grande São Paulo"
-                    class="photo-frame__img"
-                  />
+                    class="photo-frame__img" />
                 </figure>
-                <div class="peek-spec">
-                  <strong>Escopo em Obras:</strong>
-                  <span>Fundações, estrutura, alvenaria, instalações prediais e acabamento completo.</span>
-                </div>
               </div>
 
               <div class="peek-panel" id="peek-panel-reformas" data-peek-for="reformas" role="tabpanel" hidden>
                 <figure class="photo-frame">
-                  <img
-                    src="assets/img/services/reformas.jpg"
-                    loading="lazy"
+                  <img src="assets/img/services/reformas.jpg" loading="lazy"
                     alt="Ambiente corporativo em etapa final de reforma arquitetônica com proteção de piso e iluminação natural"
-                    class="photo-frame__img"
-                  />
+                    class="photo-frame__img" />
                 </figure>
-                <div class="peek-spec">
-                  <strong>Escopo em Reformas:</strong>
-                  <span>Retrofit, readequação de layout, áreas comuns de condomínios e modernização técnica.</span>
-                </div>
               </div>
 
               <div class="peek-panel" id="peek-panel-manutencao" data-peek-for="manutencao" role="tabpanel" hidden>
                 <figure class="photo-frame">
-                  <img
-                    src="assets/img/services/manutencao.jpg"
-                    loading="lazy"
+                  <img src="assets/img/services/manutencao.jpg" loading="lazy"
                     alt="Fachada de edifício contemporâneo com concreto aparente, vidro e brises preservados por manutenção predial"
-                    class="photo-frame__img"
-                  />
+                    class="photo-frame__img" />
                 </figure>
-                <div class="peek-spec">
-                  <strong>Escopo em Manutenção:</strong>
-                  <span>Fachadas, impermeabilização, sistemas hidráulicos/elétricos e atendimento 24h.</span>
-                </div>
               </div>
 
               <div class="peek-panel" id="peek-panel-projetos" data-peek-for="projetos" role="tabpanel" hidden>
                 <figure class="photo-frame">
-                  <img
-                    src="assets/img/services/projetos.jpg"
-                    loading="lazy"
+                  <img src="assets/img/services/projetos.jpg" loading="lazy"
                     alt="Pranchas técnicas de projetos estruturais e de instalações sobre bancada de engenharia"
-                    class="photo-frame__img"
-                  />
+                    class="photo-frame__img" />
                 </figure>
-                <div class="peek-spec">
-                  <strong>Escopo em Projetos:</strong>
-                  <span>Dimensionamento estrutural, elétrico, hidrossanitário e detalhamento executivo.</span>
-                </div>
               </div>
             </div>
           </div>
@@ -356,42 +463,56 @@
     </section>
 
     <!-- ===================================================================
-         SEÇÃO 4: SEGMENTOS ATENDIDOS — MATRIZ ARQUITETÔNICA (#FFFFFF)
+         SEÇÃO 4: SEGMENTOS ATENDIDOS — MATRIZ ARQUITETÔNICA (#142A3A)
          =================================================================== -->
-    <section class="section ground-base" id="segmentos" aria-labelledby="segments-h">
+    <section class="section ground-inverse" id="segmentos" aria-labelledby="segments-h">
       <div class="wrap">
         <div class="section-head section-head--row">
           <div>
+            <p class="eyebrow eyebrow--gold">Segmentos</p>
             <h2 id="segments-h" class="t-h2">
               Atendemos diferentes segmentos com soluções sob medida
             </h2>
           </div>
-          <p class="section-head__note muted">
-            Engenharia adaptada às normas, rotinas e exigências operacionais de cada imóvel.
-          </p>
+          <a href="#contato" class="btn btn--primary">
+            Solicitar orçamento
+            <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path class="m-arrow__stem" d="M1 6h8" />
+              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+            </svg>
+          </a>
         </div>
 
         <div class="matrix-4" role="list">
           <article class="matrix-4__cell" role="listitem">
             <div class="matrix-4__media" aria-hidden="true">
-              <img src="assets/img/services/manutencao.jpg" alt="" class="matrix-4__img" loading="lazy" decoding="async" />
+              <img src="assets/img/services/manutencao.jpg" alt="" class="matrix-4__img" loading="lazy"
+                decoding="async" />
             </div>
             <div class="matrix-4__head">
               <span class="matrix-4__type">Habitacional e Corporativo</span>
               <h3 class="matrix-4__title">Condomínios</h3>
             </div>
-            <p class="matrix-4__desc">
-              Manutenção predial preventiva e corretiva, obras de revitalização e reformas em condomínios residenciais e
-              condomínios fechados.
-            </p>
-            <ul class="matrix-4__list" id="seg-escopo-condominios">
-              <li>Cronograma por etapas com mínimo impacto</li>
-              <li>Recuperação de fachadas e áreas comuns</li>
-              <li>Impermeabilização e adequações normativas</li>
-            </ul>
-            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-condominios" data-scope-toggle>
+            <div class="matrix-4__panel" id="seg-escopo-condominios">
+              <div class="matrix-4__panel-inner">
+                <p class="matrix-4__desc">
+                  Manutenção predial preventiva e corretiva, obras de revitalização e reformas em condomínios
+                  residenciais e
+                  condomínios fechados.
+                </p>
+                <ul class="matrix-4__list">
+                  <li>Cronograma por etapas com mínimo impacto</li>
+                  <li>Recuperação de fachadas e áreas comuns</li>
+                  <li>Impermeabilização e adequações normativas</li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-condominios"
+              data-scope-toggle>
               <span data-scope-label>Ver escopo</span>
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" />
+              </svg>
             </button>
           </article>
 
@@ -403,63 +524,89 @@
               <span class="matrix-4__type">Casas e Apartamentos</span>
               <h3 class="matrix-4__title">Residencial</h3>
             </div>
-            <p class="matrix-4__desc">
-              Construção e reformas completas de casas e apartamentos, unindo segurança estrutural, funcionalidade e
-              acabamento de alto padrão.
-            </p>
-            <ul class="matrix-4__list" id="seg-escopo-residencial">
-              <li>Construção residencial do projeto à chave</li>
-              <li>Reformas estruturais e ampliações seguras</li>
-              <li>Renovação completa de instalações</li>
-            </ul>
-            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-residencial" data-scope-toggle>
+            <div class="matrix-4__panel" id="seg-escopo-residencial">
+              <div class="matrix-4__panel-inner">
+                <p class="matrix-4__desc">
+                  Construção e reformas completas de casas e apartamentos, unindo segurança estrutural, funcionalidade e
+                  acabamento de alto padrão.
+                </p>
+                <ul class="matrix-4__list">
+                  <li>Construção residencial do projeto à chave</li>
+                  <li>Reformas estruturais e ampliações seguras</li>
+                  <li>Renovação completa de instalações</li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-residencial"
+              data-scope-toggle>
               <span data-scope-label>Ver escopo</span>
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" />
+              </svg>
             </button>
           </article>
 
           <article class="matrix-4__cell" role="listitem">
             <div class="matrix-4__media" aria-hidden="true">
-              <img src="assets/img/services/reformas.jpg" alt="" class="matrix-4__img" loading="lazy" decoding="async" />
+              <img src="assets/img/services/reformas.jpg" alt="" class="matrix-4__img" loading="lazy"
+                decoding="async" />
             </div>
             <div class="matrix-4__head">
               <span class="matrix-4__type">Lojas e Escritórios</span>
               <h3 class="matrix-4__title">Comercial</h3>
             </div>
-            <p class="matrix-4__desc">
-              Obras, reformas e adequações técnicas em lojas, escritórios e espaços comerciais com foco em agilidade e cumprimento de prazos.
-            </p>
-            <ul class="matrix-4__list" id="seg-escopo-comercial">
-              <li>Implantação e retrofit de espaços comerciais</li>
-              <li>Adequação de infraestrutura elétrica e dados</li>
-              <li>Planejamento focado na data de operação</li>
-            </ul>
-            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-comercial" data-scope-toggle>
+            <div class="matrix-4__panel" id="seg-escopo-comercial">
+              <div class="matrix-4__panel-inner">
+                <p class="matrix-4__desc">
+                  Obras, reformas e adequações técnicas em lojas, escritórios e espaços comerciais com foco em agilidade
+                  e
+                  cumprimento de prazos.
+                </p>
+                <ul class="matrix-4__list">
+                  <li>Implantação e retrofit de espaços comerciais</li>
+                  <li>Adequação de infraestrutura elétrica e dados</li>
+                  <li>Planejamento focado na data de operação</li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-comercial"
+              data-scope-toggle>
               <span data-scope-label>Ver escopo</span>
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" />
+              </svg>
             </button>
           </article>
 
           <article class="matrix-4__cell" role="listitem">
             <div class="matrix-4__media" aria-hidden="true">
-              <img src="assets/img/services/projetos.jpg" alt="" class="matrix-4__img" loading="lazy" decoding="async" />
+              <img src="assets/img/services/projetos.jpg" alt="" class="matrix-4__img" loading="lazy"
+                decoding="async" />
             </div>
             <div class="matrix-4__head">
               <span class="matrix-4__type">Galpões e Plantas</span>
               <h3 class="matrix-4__title">Industrial</h3>
             </div>
-            <p class="matrix-4__desc">
-              Execução de obras, adequações estruturais e manutenção em galpões, plantas fabris e áreas produtivas com
-              rigor normativo.
-            </p>
-            <ul class="matrix-4__list" id="seg-escopo-industrial">
-              <li>Obras e reforços em galpões e áreas fabris</li>
-              <li>Pisos industriais, bases e utilidades</li>
-              <li>Manutenção sem paralisar a produção</li>
-            </ul>
-            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-industrial" data-scope-toggle>
+            <div class="matrix-4__panel" id="seg-escopo-industrial">
+              <div class="matrix-4__panel-inner">
+                <p class="matrix-4__desc">
+                  Execução de obras, adequações estruturais e manutenção em galpões, plantas fabris e áreas produtivas
+                  com
+                  rigor normativo.
+                </p>
+                <ul class="matrix-4__list">
+                  <li>Obras e reforços em galpões e áreas fabris</li>
+                  <li>Pisos industriais, bases e utilidades</li>
+                  <li>Manutenção sem paralisar a produção</li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="matrix-4__more" aria-expanded="false" aria-controls="seg-escopo-industrial"
+              data-scope-toggle>
               <span data-scope-label>Ver escopo</span>
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" />
+              </svg>
             </button>
           </article>
         </div>
@@ -473,11 +620,13 @@
       <div class="wrap">
         <div class="grid">
           <div class="span-4">
+            <p class="eyebrow">Diferenciais</p>
             <h2 id="diff-h" class="t-h2">
-              Por que escolher a Tekton Engenharia
+              Por que escolher a Tekton Engenharia?
             </h2>
             <p class="t-body muted diff-intro">
-              Substituímos improvisos de canteiro por processos claros, materiais selecionados e acompanhamento direto do engenheiro responsável.
+              Substituímos improvisos de canteiro por processos claros, materiais selecionados e acompanhamento direto
+              do engenheiro responsável.
             </p>
 
             <div class="stat-anchor">
@@ -488,7 +637,8 @@
 
           <div class="span-7 start-6">
             <p class="statement-highlight" data-word-highlight>
-              Cada obra começa muito antes do canteiro: mapeamos riscos, compatibilizamos disciplinas e mantemos <strong>comunicação transparente</strong> até a entrega final.
+              Cada obra começa muito antes do canteiro: mapeamos riscos, compatibilizamos disciplinas e mantemos
+              <strong>comunicação transparente</strong> até a entrega final.
             </p>
 
             <div class="commitments-grid">
@@ -504,7 +654,8 @@
 
               <article class="commitment">
                 <h3 class="commitment__title">Transparência</h3>
-                <p class="commitment__text">Comunicação clara, documentada e acessível durante todas as etapas da obra.</p>
+                <p class="commitment__text">Comunicação clara, documentada e acessível durante todas as etapas da obra.
+                </p>
               </article>
 
               <article class="commitment">
@@ -519,7 +670,8 @@
 
               <article class="commitment">
                 <h3 class="commitment__title">Soluções personalizadas</h3>
-                <p class="commitment__text">Cada cliente recebe uma proposta desenhada exclusivamente para sua realidade.</p>
+                <p class="commitment__text">Cada cliente recebe uma proposta desenhada exclusivamente para sua
+                  realidade.</p>
               </article>
             </div>
           </div>
@@ -534,16 +686,18 @@
       <div class="wrap">
         <div class="section-head section-head--row">
           <div>
+            <p class="eyebrow eyebrow--gold">Metodologia</p>
             <h2 id="method-h" class="t-h2 text-on-dark">
               Como trabalhamos do primeiro contato à entrega
             </h2>
-            <p class="section-head__sub muted-on-dark">Cinco etapas estruturadas para garantir previsibilidade técnica e financeira.</p>
+            <p class="section-head__sub muted-on-dark">Cinco etapas estruturadas para garantir previsibilidade técnica e
+              financeira.</p>
           </div>
-          <a href="#contato" class="link link--on-dark">
+          <a href="#contato" class="btn btn--primary">
             <span>Agendar visita técnica</span>
             <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-              <path class="m-arrow__stem" d="M1 6h8"/>
-              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+              <path class="m-arrow__stem" d="M1 6h8" />
+              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
             </svg>
           </a>
         </div>
@@ -611,8 +765,8 @@
             <a href="#contato" class="link">
               <span>Falar diretamente com a equipe</span>
               <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                <path class="m-arrow__stem" d="M1 6h8"/>
-                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
               </svg>
             </a>
           </div>
@@ -621,15 +775,20 @@
             <div class="faq-open">
               <article class="faq-open__item">
                 <h3 class="faq-open__q">
-                  <button type="button" class="faq-open__btn" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+                  <button type="button" class="faq-open__btn" id="faq-q-1" aria-expanded="false"
+                    aria-controls="faq-a-1">
                     <span>Vocês atendem quais cidades e regiões?</span>
-                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                 </h3>
                 <div class="faq-open__panel" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
                   <div class="faq-open__panel-inner">
                     <p class="faq-open__a">
-                      Atendemos toda a Grande São Paulo — incluindo São Paulo (capital), Alto Tietê (Itaquaquecetuba, Mogi das Cruzes, Suzano, Guarulhos e região), ABC Paulista e demais municípios da região metropolitana.
+                      Atendemos toda a Grande São Paulo — incluindo São Paulo (capital), Alto Tietê (Itaquaquecetuba,
+                      Mogi das Cruzes, Suzano, Guarulhos e região), ABC Paulista e demais municípios da região
+                      metropolitana.
                     </p>
                   </div>
                 </div>
@@ -637,15 +796,20 @@
 
               <article class="faq-open__item">
                 <h3 class="faq-open__q">
-                  <button type="button" class="faq-open__btn" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+                  <button type="button" class="faq-open__btn" id="faq-q-2" aria-expanded="false"
+                    aria-controls="faq-a-2">
                     <span>Fazem apenas a execução da obra ou também elaboram os projetos?</span>
-                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                 </h3>
                 <div class="faq-open__panel" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
                   <div class="faq-open__panel-inner">
                     <p class="faq-open__a">
-                      Atuamos nas duas frentes de forma integrada. Elaboramos projetos estruturais, elétricos, hidrossanitários e executivos, além de realizar toda a execução de obras, reformas e manutenção predial com acompanhamento técnico.
+                      Atuamos nas duas frentes de forma integrada. Elaboramos projetos estruturais, elétricos,
+                      hidrossanitários e executivos, além de realizar toda a execução de obras, reformas e manutenção
+                      predial com acompanhamento técnico.
                     </p>
                   </div>
                 </div>
@@ -653,15 +817,20 @@
 
               <article class="faq-open__item">
                 <h3 class="faq-open__q">
-                  <button type="button" class="faq-open__btn" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+                  <button type="button" class="faq-open__btn" id="faq-q-3" aria-expanded="false"
+                    aria-controls="faq-a-3">
                     <span>Trabalham com manutenção e obras em condomínios fechados?</span>
-                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                 </h3>
                 <div class="faq-open__panel" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
                   <div class="faq-open__panel-inner">
                     <p class="faq-open__a">
-                      Sim. Executamos manutenção predial preventiva e corretiva, revitalizações e obras em condomínios residenciais, corporativos e condomínios fechados, com planejamento rigoroso para minimizar impactos na rotina dos moradores.
+                      Sim. Executamos manutenção predial preventiva e corretiva, revitalizações e obras em condomínios
+                      residenciais, corporativos e condomínios fechados, com planejamento rigoroso para minimizar
+                      impactos na rotina dos moradores.
                     </p>
                   </div>
                 </div>
@@ -669,15 +838,20 @@
 
               <article class="faq-open__item">
                 <h3 class="faq-open__q">
-                  <button type="button" class="faq-open__btn" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                  <button type="button" class="faq-open__btn" id="faq-q-4" aria-expanded="false"
+                    aria-controls="faq-a-4">
                     <span>Realizam adequações e obras em espaços comerciais?</span>
-                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                 </h3>
                 <div class="faq-open__panel" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
                   <div class="faq-open__panel-inner">
                     <p class="faq-open__a">
-                      Sim. Realizamos obras, reformas e adequações técnicas em lojas, escritórios e imóveis comerciais, priorizando organização, cumprimento de normas e fidelidade ao cronograma para não atrasar sua operação.
+                      Sim. Realizamos obras, reformas e adequações técnicas em lojas, escritórios e imóveis comerciais,
+                      priorizando organização, cumprimento de normas e fidelidade ao cronograma para não atrasar sua
+                      operação.
                     </p>
                   </div>
                 </div>
@@ -685,15 +859,20 @@
 
               <article class="faq-open__item">
                 <h3 class="faq-open__q">
-                  <button type="button" class="faq-open__btn" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                  <button type="button" class="faq-open__btn" id="faq-q-5" aria-expanded="false"
+                    aria-controls="faq-a-5">
                     <span>Qual é o processo para solicitar um orçamento formal?</span>
-                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    <svg class="faq-open__icon" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" />
+                    </svg>
                   </button>
                 </h3>
                 <div class="faq-open__panel" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
                   <div class="faq-open__panel-inner">
                     <p class="faq-open__a">
-                      Preencha o formulário na seção abaixo ou entre em contato pelo WhatsApp. Alinhamos sua necessidade inicial, agendamos uma visita técnica para levantamento no local e elaboramos uma proposta técnica e financeira personalizada.
+                      Preencha o formulário na seção abaixo ou entre em contato pelo WhatsApp. Alinhamos sua necessidade
+                      inicial, agendamos uma visita técnica para levantamento no local e elaboramos uma proposta técnica
+                      e financeira personalizada.
                     </p>
                   </div>
                 </div>
@@ -715,23 +894,20 @@
               Vamos transformar seu projeto em realidade?
             </h2>
             <p class="t-body muted">
-              Nossa equipe está pronta para entender suas necessidades e apresentar a melhor solução em engenharia para sua obra, reforma ou manutenção.
+              Nossa equipe está pronta para entender suas necessidades e apresentar a melhor solução em engenharia para
+              sua obra, reforma ou manutenção.
             </p>
 
             <dl class="contact-ledger">
               <div class="contact-ledger__row">
                 <dt>Telefone / WhatsApp</dt>
                 <dd>
-                  <a
-                    href="https://wa.me/5511978488498?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Tekton%20Engenharia."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link"
-                  >
+                  <a href="https://wa.me/5511978488498?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Tekton%20Engenharia."
+                    target="_blank" rel="noopener noreferrer" class="link">
                     <span>(11) 97848-8498</span>
                     <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                      <path class="m-arrow__stem" d="M1 6h8"/>
-                      <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                      <path class="m-arrow__stem" d="M1 6h8" />
+                      <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                     </svg>
                   </a>
                 </dd>
@@ -748,16 +924,12 @@
                   <address class="contact-address">
                     Estr. Pedro da Cunha Albuquerque Lopes, 1457 – Jd. Califórnia, Itaquaquecetuba – SP, CEP 08584-584
                   </address>
-                  <a
-                    href="https://www.openstreetmap.org/search?query=Estrada+Pedro+da+Cunha+Albuquerque+Lopes+Itaquaquecetuba+SP"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link contact-map-link"
-                  >
+                  <a href="https://www.openstreetmap.org/search?query=Estrada+Pedro+da+Cunha+Albuquerque+Lopes+Itaquaquecetuba+SP"
+                    target="_blank" rel="noopener noreferrer" class="link contact-map-link">
                     <span>Ver localização no mapa</span>
                     <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                      <path class="m-arrow__stem" d="M1 6h8"/>
-                      <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                      <path class="m-arrow__stem" d="M1 6h8" />
+                      <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                     </svg>
                   </a>
                 </dd>
@@ -774,33 +946,20 @@
             <form id="quote-form" class="enquiry-form" action="https://wa.me/5511978488498" method="get" novalidate>
               <div class="enquiry-form__head">
                 <h3 class="t-h3">Solicitar orçamento</h3>
-                <p class="t-small muted">Preencha os campos abaixo para iniciar seu atendimento técnico pelo WhatsApp.</p>
+                <p class="t-small muted">Preencha os campos abaixo para iniciar seu atendimento técnico pelo WhatsApp.
+                </p>
               </div>
 
               <div class="field field--full">
                 <label for="nome">Nome completo</label>
-                <input
-                  type="text"
-                  id="nome"
-                  name="nome"
-                  autocomplete="name"
-                  required
-                  aria-describedby="erro-nome"
-                />
+                <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome" />
                 <p class="field__error" id="erro-nome" hidden>Informe seu nome para identificarmos seu atendimento.</p>
               </div>
 
               <div class="field">
                 <label for="telefone">Telefone / WhatsApp</label>
-                <input
-                  type="tel"
-                  id="telefone"
-                  name="telefone"
-                  autocomplete="tel"
-                  inputmode="tel"
-                  required
-                  aria-describedby="erro-telefone"
-                />
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" required
+                  aria-describedby="erro-telefone" />
                 <p class="field__error" id="erro-telefone" hidden>Informe um telefone ou WhatsApp válido.</p>
               </div>
 
@@ -837,8 +996,8 @@
                 <button type="submit" class="btn btn--primary btn--full">
                   Solicitar orçamento
                   <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                    <path class="m-arrow__stem" d="M1 6h8"/>
-                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                   </svg>
                 </button>
               </div>
@@ -863,18 +1022,6 @@
         <div class="closing__cta-text">
           <h2 id="close-h" class="closing__title">Planejamento, rigor técnico e compromisso com o resultado.</h2>
         </div>
-        <a
-          href="https://wa.me/5511978488498?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Tekton%20Engenharia."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary"
-        >
-          Solicitar orçamento
-          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-            <path class="m-arrow__stem" d="M1 6h8"/>
-            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
-          </svg>
-        </a>
       </div>
 
       <div class="closing__links">
@@ -883,9 +1030,9 @@
             <a href="#top" class="brand-logo" aria-label="Tekton Engenharia">
               <span class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 10H48L43.5 17H33.5V48H26.5V17H12V10Z" fill="#FFFFFF"/>
-                  <path d="M23 17H26.5V48H23V22L16 17H23Z" fill="#998452"/>
-                  <rect x="17" y="48" width="26" height="2.5" fill="#998452"/>
+                  <path d="M12 10H48L43.5 17H33.5V48H26.5V17H12V10Z" fill="#FFFFFF" />
+                  <path d="M23 17H26.5V48H23V22L16 17H23Z" fill="#998452" />
+                  <rect x="17" y="48" width="26" height="2.5" fill="#998452" />
                 </svg>
               </span>
               <span class="brand-text">
@@ -924,7 +1071,8 @@
             <h3 class="footer-col__title">Atendimento</h3>
             <ul class="footer-col__info">
               <li>
-                <a href="https://wa.me/5511978488498" target="_blank" rel="noopener noreferrer">(11) 97848-8498</a> · Atendimento 24h
+                <a href="https://wa.me/5511978488498" target="_blank" rel="noopener noreferrer">(11) 97848-8498</a> ·
+                Atendimento 24h
               </li>
               <li>
                 Estr. Pedro da Cunha Albuquerque Lopes, 1457 – Jd. Califórnia, Itaquaquecetuba – SP, CEP 08584-584
@@ -935,6 +1083,11 @@
 
         <div class="footer-legal">
           <span>&copy; <span id="current-year">2026</span> Tekton Engenharia. Todos os direitos reservados.</span>
+          <nav class="footer-legal__links" aria-label="Documentos legais">
+            <a href="politica-de-privacidade.html">Política de Privacidade</a>
+            <a href="politica-de-cookies.html">Política de Cookies</a>
+            <a href="termos-e-condicoes.html">Termos e Condições</a>
+          </nav>
           <span>Atendemos toda Grande São Paulo</span>
         </div>
       </div>
@@ -944,15 +1097,22 @@
   <!-- Barra Fixa Mobile (system.md nav.actionbar — sem bolha flutuante de WhatsApp) -->
   <nav class="actionbar" id="mobile-actionbar" aria-label="Ações rápidas">
     <a href="#contato" class="btn btn--primary">Solicitar orçamento</a>
-    <a
-      href="https://wa.me/5511978488498?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Tekton%20Engenharia."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn--secondary"
-    >
-      WhatsApp 24h
-    </a>
   </nav>
+
+  <!-- From Uiverse.io by Gaurang7717 - https://uiverse.io/Gaurang7717/wonderful-cougar-73
+       MIT License, Copyright (c) Yaya12085 (Yaya Mohamed), Gaurang7717 (gaurang dumaniya) -->
+  <a href="https://wa.me/5511978488498?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Tekton%20Engenharia."
+    target="_blank" rel="noopener noreferrer" class="whatsapp-fab"
+    aria-label="Falar com a Tekton Engenharia pelo WhatsApp">
+    <span class="whatsapp-fab__icon" aria-hidden="true">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z">
+        </path>
+      </svg>
+    </span>
+    <span class="whatsapp-fab__text">WhatsApp</span>
+  </a>
 
   <!-- Script Principal -->
   <script src="assets/js/main.js" defer></script>

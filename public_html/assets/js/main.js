@@ -13,7 +13,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuoteForm();
   initMobileActionBar();
   initActiveNavSection();
+  initNavScrollState();
 });
+
+/* 2b. Estado de rolagem do header (.is-scrolled) */
+function initNavScrollState() {
+  const nav = document.getElementById('topo');
+  if (!nav) return;
+  const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 16);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
 
 /* 1. Ano atual no rodapé */
 function initCurrentYear() {
@@ -23,14 +33,18 @@ function initCurrentYear() {
   }
 }
 
-/* 2. Menu mobile em tela cheia (sheet) */
+/* 2. Menu mobile em gaveta lateral (drawer) */
 function initMobileSheet() {
   const toggleBtn = document.getElementById('menu-toggle');
   const navSheet = document.getElementById('main-nav');
+  const navBackdrop = document.getElementById('nav-backdrop');
   if (!toggleBtn || !navSheet) return;
 
   const setOpen = (open) => {
     navSheet.classList.toggle('is-open', open);
+    if (navBackdrop) {
+      navBackdrop.classList.toggle('is-open', open);
+    }
     document.body.classList.toggle('nav-locked', open);
     toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
@@ -39,6 +53,10 @@ function initMobileSheet() {
   toggleBtn.addEventListener('click', () => {
     setOpen(!navSheet.classList.contains('is-open'));
   });
+
+  if (navBackdrop) {
+    navBackdrop.addEventListener('click', () => setOpen(false));
+  }
 
   navSheet.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
@@ -198,7 +216,7 @@ function initServicesPeekList() {
   sync();
 }
 
-/* 3b. Segmentos: toggle "Ver escopo" (somente mobile; no desktop o botão fica oculto via CSS) */
+/* 3b. Segmentos: toggle "Ver escopo" (todos os breakpoints; painel expansível .matrix-4__panel) */
 function initSegmentsScope() {
   const matrix = document.querySelector('.matrix-4');
   if (!matrix) return;
@@ -392,19 +410,31 @@ function initActiveNavSection() {
     .map((l) => document.querySelector(l.getAttribute('href')))
     .filter(Boolean);
 
+  const visibleIds = new Set();
+
+  const updateLinks = () => {
+    const activeTarget = targets.find((t) => visibleIds.has(t.id));
+    const activeHref = activeTarget ? `#${activeTarget.id}` : null;
+
+    links.forEach((link) => {
+      if (activeHref && link.getAttribute('href') === activeHref) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const activeHref = `#${entry.target.id}`;
-        links.forEach((link) => {
-          if (link.getAttribute('href') === activeHref) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
+        if (entry.isIntersecting) {
+          visibleIds.add(entry.target.id);
+        } else {
+          visibleIds.delete(entry.target.id);
+        }
       });
+      updateLinks();
     },
     { rootMargin: '-30% 0px -55% 0px' }
   );

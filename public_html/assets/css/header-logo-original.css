@@ -1,0 +1,42 @@
+/* Versão 3: logo original (azul #142A3A + bronze #998452) sobre placa clara no header escuro.
+   Carregado após style.css; afeta apenas a .brand-logo dentro do header. */
+
+.nav .brand-logo,
+header .brand-logo {
+  padding: 6px 14px 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92));
+  border: 1px solid rgba(153, 132, 82, 0.35);
+  box-shadow: 0 4px 14px rgba(13, 28, 39, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav .brand-logo:hover,
+header .brand-logo:hover {
+  border-color: #998452;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13, 28, 39, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.nav .brand-name,
+header .brand-name {
+  color: var(--azul-primario, #142A3A);
+}
+
+.nav .brand-sub,
+header .brand-sub {
+  color: var(--dourado-primario, #998452);
+}
+
+@media (max-width: 639px) {
+  .nav .brand-logo,
+  header .brand-logo {
+    padding: 5px 10px 5px 8px;
+  }
+
+  .nav .brand-mark,
+  header .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+}

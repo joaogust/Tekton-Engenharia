@@ -1,0 +1,61 @@
+/* Versão 4: logo original (azul #142A3A + bronze #998452) com contorno branco fino
+   diretamente sobre o header escuro com vidro fosco.
+   Carregado após style.css; afeta apenas a .brand-logo dentro do header. */
+
+.nav .brand-logo,
+header .brand-logo {
+  transition: transform 240ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.nav .brand-mark svg,
+header .brand-mark svg {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.16));
+  transition: filter 240ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.nav .brand-logo:hover .brand-mark svg,
+header .brand-logo:hover .brand-mark svg {
+  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.28));
+}
+
+.nav .brand-name,
+header .brand-name {
+  color: var(--azul-primario, #142A3A);
+  -webkit-text-stroke: 1.4px rgba(255, 255, 255, 0.95);
+  paint-order: stroke fill;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.14);
+  transition:
+    -webkit-text-stroke-color 240ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    text-shadow 240ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.nav .brand-logo:hover .brand-name,
+header .brand-logo:hover .brand-name {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 1);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.24);
+}
+
+.nav .brand-sub,
+header .brand-sub {
+  color: var(--dourado-primario, #998452);
+  text-shadow: 0 1px 4px rgba(13, 28, 39, 0.65);
+}
+
+@media (max-width: 639px) {
+  .nav .brand-mark,
+  header .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav .brand-name,
+  header .brand-name {
+    font-size: 1.15rem;
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .nav .brand-sub,
+  header .brand-sub {
+    font-size: 0.6rem;
+  }
+}

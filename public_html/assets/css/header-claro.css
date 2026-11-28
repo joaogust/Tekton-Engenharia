@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Tekton Engenharia — Tema claro do cabeçalho (index-claro.html)
+   Carregado após style.css; sobrescreve apenas header, gaveta mobile e
+   integração com o Hero. Não é usado por index.html.
+   ========================================================================== */
+
+/* Marca */
+.brand-name {
+  color: var(--azul-primario);
+}
+
+.brand-sub {
+  color: var(--dourado-primario);
+}
+
+/* Superfície clara fosca */
+.nav {
+  border-bottom-color: rgba(20, 42, 58, 0.10);
+}
+
+.nav::before {
+  background-color: rgba(248, 250, 252, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.nav.is-scrolled {
+  border-bottom-color: rgba(20, 42, 58, 0.14);
+  box-shadow: 0 8px 24px rgba(13, 28, 39, 0.08);
+}
+
+.nav.is-scrolled::before {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* Com a gaveta aberta, mantém o header claro */
+body.nav-locked .nav::before {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* Links desktop */
+.nav__link {
+  color: rgba(20, 42, 58, 0.78);
+}
+
+.nav__link:hover,
+.nav__link:focus-visible,
+.nav__link[aria-current="true"] {
+  color: var(--azul-primario);
+}
+
+.nav__link::after {
+  background-color: var(--dourado-primario);
+}
+
+/* CTA: bronze com texto azul escuro (já definido em style.css; reforço) */
+.nav__cta.btn--primary {
+  color: var(--azul-escuro);
+}
+
+/* Toggle */
+.nav__toggle-bar {
+  background-color: var(--azul-primario);
+}
+
+.nav__toggle:hover,
+.nav__toggle[aria-expanded="true"] {
+  background-color: rgba(20, 42, 58, 0.08);
+}
+
+.nav__toggle:focus-visible {
+  outline: 2px solid var(--dourado-primario);
+  outline-offset: 2px;
+}
+
+/* Gaveta mobile clara */
+@media (max-width: 1023px) {
+  .nav__sheet {
+    background-color: rgba(248, 250, 252, 0.98);
+    border-top-color: rgba(20, 42, 58, 0.10);
+    border-left: 1px solid rgba(20, 42, 58, 0.10);
+    box-shadow: -12px 0 32px rgba(13, 28, 39, 0.16);
+  }
+
+  .nav__links li {
+    border-bottom-color: rgba(20, 42, 58, 0.10);
+  }
+
+  .nav__link,
+  .nav__link:hover,
+  .nav__link:focus-visible,
+  .nav__link[aria-current="true"] {
+    color: var(--azul-primario);
+  }
+
+  .nav__sheet-meta {
+    color: var(--texto-secundario);
+  }
+}
+
+/* Hero: separação limpa pela borda do header claro; gradiente sutil
+   no topo da mídia para suavizar o encontro com a imagem escura. */
+.hero {
+  scroll-margin-top: 0;
+}
+
+.hero__media-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--nav) + 24px);
+  background: linear-gradient(to bottom, rgba(13, 28, 39, 0.18), rgba(13, 28, 39, 0));
+  pointer-events: none;
+}
